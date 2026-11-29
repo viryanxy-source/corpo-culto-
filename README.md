@@ -1,36 +1,32 @@
-# Corpo Culto Suplementos
+# Corpo Culto Suplementos — Site
 
-Site oficial da **Corpo Culto Suplementos** — Toledo/PR.
-
-Suplementação, vestuário fitness e cultura de academia.
+Site estático da loja Corpo Culto Suplementos (Toledo - PR).
 
 ## Estrutura
 
-- `index.html` — Página principal
-- `style.css` — Estilos (identidade visual hardcore/industrial)
-- `dados.js` — **Todos os dados editáveis** (produtos, planos, grupos, horários, WhatsApp)
-- `script.js` — Funcionalidades (filtros, menu mobile, WhatsApp, etc.)
+```
+index.html        → Início (abertura + vitrine em carrossel + localização)
+planos.html       → Planos ELITE (Elite / Elite Pro / Elite Black)
+campanhas.html    → Campanha Respire Fundo
+comunidade.html   → Grupos VIP (links de convite do WhatsApp)
+privacidade.html  → Política de Privacidade (LGPD)
+css/style.css     → Estilo global (fundo padronizado, carrossel, cores dos planos)
+js/dados.js       → Dados centralizados (edite aqui: produtos, preços, links, horários)
+js/script.js      → Comportamento (menu, carrossel, filtros, dots, links WhatsApp/Instagram)
+```
 
-## Publicação (GitHub Pages)
+## Como atualizar
 
-1. Vá em **Settings → Pages**
-2. Source: Deploy from a branch
-3. Branch: `main` / root
-4. Salve e aguarde alguns minutos
+- **Produtos/preços/imagens:** edite `js/dados.js` (array `produtos`).
+- **Links dos grupos VIP:** edite `js/dados.js` (array `grupos`).
+- **WhatsApp/Instagram/horários:** edite `js/dados.js` (objeto `loja`).
+- Todas as páginas usam os mesmos caminhos relativos: `css/style.css` e `js/*.js`.
 
-O site estará em: `https://viryanxy-source.github.io/corpo-culto-/`
+## Branch de template
 
-## Como editar
+A branch `template-base` guarda uma cópia limpa do projeto antes das
+personalizações — use-a como ponto de partida para adaptar o site a outras lojas:
 
-Altere apenas o arquivo `dados.js` para:
-
-- Produtos e imagens
-- Preços / textos de consulta
-- Planos e benefícios
-- Links dos grupos VIP
-- WhatsApp e horários
-- Nome da loja
-
-## Contato
-
-WhatsApp: [55 45 99995-0965](https://wa.me/55459999509659)
+```bash
+git clone -b template-base <url-do-repo> nova-loja
+```

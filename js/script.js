@@ -21,7 +21,7 @@ function whatsappUrl(mensagem = '') {
 }
 
 function setWhatsAppLinks() {
-  const links = ['header-whatsapp', 'mobile-whatsapp', 'hero-whatsapp', 'local-whatsapp', 'footer-whatsapp', 'campanha-whatsapp'];
+  const links = ['header-whatsapp', 'hero-whatsapp', 'local-whatsapp', 'campanha-whatsapp'];
   links.forEach(id => {
     const el = document.getElementById(id);
     if (el) {
@@ -241,13 +241,8 @@ function initFooter() {
   if (elCidade) elCidade.textContent = DADOS.loja.cidade;
   if (elAno) elAno.textContent = new Date().getFullYear();
 
-  // Botões sociais do rodapé (Instagram + WhatsApp)
-  const ig = document.getElementById('footer-instagram');
+  // Botões sociais do rodapé (ícones: Instagram + WhatsApp)
   const wa = document.getElementById('footer-whatsapp-btn');
-  if (ig) {
-    ig.href = DADOS.loja.instagram;
-    ig.setAttribute('aria-label', 'Instagram da Corpo Culto');
-  }
   if (wa) {
     wa.href = whatsappUrl('Olá! Gostaria de mais informações sobre a Corpo Culto Suplementos.');
     wa.setAttribute('aria-label', 'WhatsApp da Corpo Culto');
